@@ -113,10 +113,16 @@ One change per flight, each one recorded with rosbag. Battery values are the web
 | **hover3** | 2 Dec | Midpoint 1350 → 1400 | Drone leaves ground effect | **First real lift**, up to 40 cm, oscillating 14–40 cm. Measured hover throttle ~1390. Once overshot to 63 cm → 50 cm safety cut worked. |
 | **hover4** | 2 Dec | Midpoint 1400 → 1390, low battery (11.3 → 10.8 V) | Less overshoot | Only 4 → 12 cm. Same setting, weaker battery → a fixed midpoint is not enough; an integral term is needed. |
 | **hover5** | 23 Dec | Outdoors on artificial turf | Bigger space helps | Grass moving in the prop wash fooled the optical flow (false −0.7 m/s) → pitch saturated. ToF once read 8.19 m (invalid value) → FC cut. Outdoors adds too many variables at this stage. |
-| **hover6** | 25 Dec | Ki 0 → 1, i_range ±400 → ±50 | I closes the steady-state error | **~7 s airborne, mean height 21.8 cm** (target 20), even with the battery dropping to 10.8 V. Oscillation decays (peaks 35 → 40 → 29 → 21 cm). New finding: pitch averages ~1439 (constant "lean back") yet the drone drifts ~64 cm forward → constant forward bias (center of gravity or FC mounting). |
+| **hover6** | 25 Dec | Ki 0 → 1, i_range ±400 → ±50 | I closes the steady-state error | **~6.5 s airborne, mean height 24.7 cm** (target 20), even with the battery dropping to 10.7 V. Oscillation decays (peaks 35 → 40 → 29 → 21 cm). New finding: pitch averages ~1439 (constant "lean back") yet the drone drifts ~64 cm forward → constant forward bias (center of gravity or FC mounting). |
 
-![hover3](phase1-hover/plots/hover3_analiz.png)
-![hover6](phase1-hover/plots/hover6_analiz.png)
+![hover6](phase1-hover/plots/hover6_analysis.png)
+
+Regenerate any plot (needs `numpy`, `matplotlib`):
+
+```bash
+cd phase1-hover
+python3 analysis/plot_flight.py hover6 --title "Ki=1, i_range +-50, midpoint 1390"
+```
 
 ---
 
