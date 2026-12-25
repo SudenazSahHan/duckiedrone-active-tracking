@@ -1,0 +1,4 @@
+*.bag
+*.bag.active
+*.mp4
+__pycache__/
